@@ -63,6 +63,7 @@
     <Compile Include="Model\ICompressionStrategy.cs" />
     <Compile Include="Model\Options.cs" />
     <Compile Include="ViewModel\BaseViewModel.cs" />
+    <Compile Include="ViewModel\Commands\AbstractParameterCommand.cs" />
     <Compile Include="ViewModel\Commands\AbstractWorkerCommand.cs" />
     <Compile Include="ViewModel\Commands\ExtractByParameterCommand.cs" />
     <Compile Include="ViewModel\Commands\ImportByParameterCommand.cs" />
@@ -91,6 +92,10 @@
       <DependentUpon>MainEditorWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="View\OneTimeRunWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs">

@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Windows;
 using System.Windows.Input;
 
 namespace FrostbiteFileSystemTools.ViewModel
@@ -55,6 +56,7 @@ namespace FrostbiteFileSystemTools.ViewModel
             }
             catch(Exception e)
             {
+                MessageBox.Show($"{e.Message}\n{e.Source}");
                 HasError = true;
             }
         }

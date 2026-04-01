@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Windows;
 
 namespace FrostbiteFileSystemTools.Model
 {
@@ -13,6 +14,7 @@ namespace FrostbiteFileSystemTools.Model
 
         public void ResolveNewFiles(string tableOfContentsName, string directory)
         {
+            directory = directory.Replace(@"\.\", @"\");
             FileInfo[] files = new DirectoryInfo(directory).GetFiles("*", SearchOption.AllDirectories);
             foreach (FileInfo file in files)
             {
@@ -52,6 +54,7 @@ namespace FrostbiteFileSystemTools.Model
                     if (correspondingBundle != null)
                     {
                         correspondingBundle.Changed = file.FullName;
+                        //MessageBox.Show($"Replacing file {file.FullName}");
                     }
                 }
             }
@@ -77,9 +80,10 @@ namespace FrostbiteFileSystemTools.Model
 
             string originalSuperBundlePath = Path.ChangeExtension(tableOfContentsName, "sb");
             string newSuperBundlePath = Path.ChangeExtension(tableOfContentsName, "sb_" + generator.Next().ToString());
+            //MessageBox.Show($"SB file {originalSuperBundlePath}");
 
             // table of contents pointing directly to raw files in superbundles
-            if(!myTableOfContents.Payload.Properties.ContainsKey("cas"))
+            if (!myTableOfContents.Payload.Properties.ContainsKey("cas"))
             {
                 filesToOverwriteMap.Add(originalSuperBundlePath, newSuperBundlePath);
 
@@ -144,8 +148,10 @@ namespace FrostbiteFileSystemTools.Model
                     CatalogueEntry catEntry = FindCorrespondingCatalogueEntry((byte[])superBundle.Properties["sha1"].Value);
                     catEntry.Changed = true;
 
-                    string pathToNewCascade = Path.GetDirectoryName(catEntry.Parent.Path) + @"\\" + "cas_99.cas";
-                    catEntry.Archive = 99;
+                    string pathToNewCascade = Path.GetDirectoryName(catEntry.Parent.Path) + @"\\" + "cas_" + catEntry.Archive.ToString().PadLeft(2, '0') + ".cas";
+                    //catEntry.Archive = 99;
+
+                    //MessageBox.Show($"Cas file {catEntry.Archive}, {pathToNewCascade}");
 
                     using (BundleBinaryWriter writer = new BundleBinaryWriter(File.Open(pathToNewCascade, FileMode.Append)))
                     {
@@ -172,6 +178,8 @@ namespace FrostbiteFileSystemTools.Model
                 // write catalogue
                 foreach(Catalogue catalogue in myCatalogues.Where(_ => _.Files.Values.Any(entry => entry.Changed)))
                 {
+                    //MessageBox.Show($"Cas file {catalogue.Path}");
+
                     // fix for duplicates
                     catalogue.NumberOfFiles = catalogue.Files.Count;
 
